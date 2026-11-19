@@ -30,8 +30,8 @@ For OAuth2-based, authorization, please see the example code. CORS support is no
 ### Common errors
 
 - 400 Bad request. Some request parameter is invalid
-- 401 Unauthorized. Token valid, but no access to the requested resource
-- 403 Forbidden. The token is probably not valid
+- 401 Unauthorized. The token is missing or not valid
+- 403 Forbidden. Token valid, but no access to the requested resource
 
 Application error response body: [Response schema](schema/common-error-body.json).
 
@@ -122,6 +122,14 @@ Get sites machines
 
 [Request schema](api/0/site/sites/machines/get/request.json)
 [Response schema](api/0/site/sites/machines/get/response.json)
+
+### GET https://api.prod.xsitemanage.com/ext/0/pl/machines/locations?permissionLevel={permissionLevel}&id={id}&nextToken={nextToken}&maxPageSize={maxPageSize}
+
+Get the latest known locations of the machines the user's distributor or region role covers. Machines with no known position, and archived machines, are not listed.
+A user without the role at the given level gets 403.
+
+[Request schema](api/0/pl/machines/locations/get/request.json)
+[Response schema](api/0/pl/machines/locations/get/response.json)
 
 ### GET https://api.prod.xsitemanage.com/ext/1/point/points?siteId={siteId}&since={sequenceId}&nextToken={nextToken}&maxPageSize={maxPageSize}
 
