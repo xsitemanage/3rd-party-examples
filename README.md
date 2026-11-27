@@ -123,10 +123,20 @@ Get sites machines
 [Request schema](api/0/site/sites/machines/get/request.json)
 [Response schema](api/0/site/sites/machines/get/response.json)
 
+### GET https://api.prod.xsitemanage.com/ext/0/user/permissionlevels
+
+Get the levels the user's distributor and region roles are held at, as `permissionLevel` + `id` pairs for the endpoints that take them, such as the machine locations below.
+A distributor member gets one item per distributor, without its regions. A region member gets one item per region.
+A user without any of these roles gets an empty list. Not paged.
+
+[Request schema](api/0/user/permissionlevels/get/request.json)
+[Response schema](api/0/user/permissionlevels/get/response.json)
+
 ### GET https://api.prod.xsitemanage.com/ext/0/pl/machines/locations?permissionLevel={permissionLevel}&id={id}&nextToken={nextToken}&maxPageSize={maxPageSize}
 
 Get the latest known locations of the machines the user's distributor or region role covers. Machines with no known position, and archived machines, are not listed.
 A user without the role at the given level gets 403.
+Get the `permissionLevel` and `id` the user can pass from `GET /ext/0/user/permissionlevels`.
 
 [Request schema](api/0/pl/machines/locations/get/request.json)
 [Response schema](api/0/pl/machines/locations/get/response.json)
